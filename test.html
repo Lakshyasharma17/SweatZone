@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Image Slider</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      overflow: hidden;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .card {
+      min-width: calc(100% / 3); /* 3 cards on desktop */
+      padding: 10px;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Buttons */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .nav-btn:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .prev {
+      left: 10px;
+    }
+
+    .next {
+      right: 10px;
+    }
+
+    /* Indicators */
+    .indicators {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .indicators span {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin: 5px;
+      background: gray;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .indicators .active {
+      background: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .card {
+        min-width: 50%; /* 2 cards on tablet */
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        min-width: 100%; /* 1 card on mobile */
+      }
+    }
+
+    .testimonials h1 {
+  font-size: 64px;
+  font-weight: bold;
+}
+
+.test_card {
+  background-color: #1F2023;
+  border-radius: 25px;
+  color: white;
+  height: 100%; /* makes cards equal height in grid */
+}
+
+.testimonial_text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.testimonial_text img {
+  width: 32px;
+}
+
+.testimonial_text hr {
+  height: 1px;
+  color: #8A8A8A;
+}
+
+.test_profile img {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+}
+
+.test_username {
+  display: flex;
+  flex-direction: column;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="slider-container">
+    <button class="nav-btn prev">&#10094;</button>
+    <div class="slider">
+      <div class="card"><img src="https://picsum.photos/400/300?random=1"></div>
+      <div class="card"><img src="https://picsum.photos/400/300?random=2"></div>
+      <div class="card"><img src="https://picsum.photos/400/300?random=3"></div>
+      <div class="card"><img src="https://picsum.photos/400/300?random=4"></div>
+      <div class="card"><img src="https://picsum.photos/400/300?random=5"></div>
+      <div class="card"><img src="https://picsum.photos/400/300?random=6"></div>
+    </div>
+    <button class="nav-btn next">&#10095;</button>
+    <div class="indicators"></div>
+  </div>
+
+
+
+  <!-- Testimonial Section Start -->
+<section class="testimonials container py-5">
+  <h1 class="text-white fw-bold text-center mb-5">Our Trusted Clients</h1>
+
+  <div class="row g-4">
+    <!-- First Testimonial -->
+    <div class="col-lg-4 col-md-6 col-12">
+      <div class="test_card p-4">
+        <div class="testimonial_text mb-4">
+          <div class="text_part">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>
+              Joining this gym was the best decision I made! The personal training sessions are incredibly motivating and tailored to my needs. My strength and endurance have improved so much in just a few months. Highly recommend!
+            </p>
+          </div>
+          <hr>
+        </div>
+        <div class="test_profile d-flex align-items-center gap-3">
+          <img src="assets/img/akash_pfp.png" alt="">
+          <div class="test_username">
+            <p class="mb-0">Akash Mehta</p>
+            <p class="mb-0 text-secondary">@aksh_8823</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Repeat for all other testimonials -->
+    <div class="col-lg-4 col-md-6 col-12">
+      <div class="test_card p-4">
+        <div class="testimonial_text mb-4">
+          <div class="text_part">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>
+              Kickboxing classes are super energizing! The trainers push you while keeping the atmosphere friendly and supportive. I’ve lost weight and gained confidence in my ability to defend myself.
+            </p>
+          </div>
+          <hr>
+        </div>
+        <div class="test_profile d-flex align-items-center gap-3">
+          <img src="assets/img/rohit.png" alt="">
+          <div class="test_username">
+            <p class="mb-0">Rohit Khatri</p>
+            <p class="mb-0 text-secondary">@khatri_rohit99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Third -->
+    <div class="col-lg-4 col-md-6 col-12">
+      <div class="test_card p-4">
+        <div class="testimonial_text mb-4">
+          <div class="text_part">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>
+              The turf sports facility is top-notch! Whether it’s cricket, volleyball, or football, playing here feels professional. The turf is well-maintained, and I enjoy playing with my friends every weekend.
+            </p>
+          </div>
+          <hr>
+        </div>
+        <div class="test_profile d-flex align-items-center gap-3">
+          <img src="assets/img/munawar.png" alt="">
+          <div class="test_username">
+            <p class="mb-0">Munawar Faruqui</p>
+            <p class="mb-0 text-secondary">@munawar_8223</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Continue same pattern for 4, 5, 6 -->
+  </div>
+</section>
+<!-- Testimonial Section End -->
+
+
+  <script>
+    const slider = document.querySelector('.slider');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+    const indicatorsContainer = document.querySelector('.indicators');
+    const cards = document.querySelectorAll('.card');
+    let index = 0;
+
+    let cardsPerView = getCardsPerView();
+    const totalSlides = Math.ceil(cards.length / cardsPerView);
+
+    // Generate indicators
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      indicatorsContainer.appendChild(dot);
+    }
+    const indicators = indicatorsContainer.querySelectorAll('span');
+
+    function updateSlider() {
+      cardsPerView = getCardsPerView();
+      const slideWidth = slider.clientWidth / cardsPerView;
+      slider.style.transform = `translateX(${-index * slideWidth * cardsPerView}px)`;
+
+      indicators.forEach(dot => dot.classList.remove('active'));
+      indicators[index].classList.add('active');
+    }
+
+    function getCardsPerView() {
+      if (window.innerWidth <= 600) return 1;
+      if (window.innerWidth <= 992) return 2;
+      return 3;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (index < totalSlides - 1) {
+        index++;
+        updateSlider();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (index > 0) {
+        index--;
+        updateSlider();
+      }
+    });
+
+    indicators.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        index = i;
+        updateSlider();
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      index = 0; // reset to first slide on resize
+      updateSlider();
+    });
+  </script>
+</body>
+</html>
+<!--Testimonial section start-->
+<section class="testimonials">
+  <h1>Our Trusted Clients</h1>
+  <div class="testimonial_grid">
+    <!--First Testimonial card-->
+    <div class="test_1">
+      <div class="test_1_content">
+        <div class="testimonial_text1">
+          <div class="text_part1">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>Joining this gym was the best decision I made! The personal training sessions are incredibly motivating and tailored to my needs. My strength and endurance have improved so much in just a few months. Highly recommend!</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile1">
+          <img src="assets/img/akash_pfp.png" alt="">
+          <div class="test_username">
+            <p>Akash Mehta</p>
+            <p>@aksh_8823</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+    <!--Second Testimonial card-->
+    <div class="test_2">
+      <div class="test_2_content">
+        <div class="testimonial_text2">
+          <div class="text_part2">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>Kickboxing classes are super energizing! The trainers push you while keeping the atmosphere friendly and supportive. I’ve lost weight and gained confidence in my ability to defend myself.</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile2">
+          <img src="assets/img/rohit.png" alt="">
+          <div class="test_username">
+            <p>Rohit Khatri</p>
+            <p>@khatri_rohit99</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+    <!--third Testimonial card-->
+    <div class="test_3">
+      <div class="test_3_content">
+        <div class="testimonial_text3">
+          <div class="text_part3">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>The turf sports facility is top-notch! Whether it’s cricket, volleyball, or football, playing here feels professional. The turf is well-maintained, and I enjoy playing with my friends every weekend.</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile3">
+          <img src="assets/img/munawar.png" alt="">
+          <div class="test_username">
+            <p>Munawar Faruqui</p>
+            <p>@munawar_8223</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+    <!--fourth Testimonial card-->
+    <div class="test_4">
+      <div class="test_4_content">
+        <div class="testimonial_text4">
+          <div class="text_part4">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>After an intense workout, relaxing in the steam room and grabbing a healthy snack at the cafeteria makes my visit complete. The overall environment is clean and inviting—perfect for fitness and recovery.</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile4">
+          <img src="assets/img/zorawar.png" alt="">
+          <div class="test_username">
+            <p>Zorawar Singh</p>
+            <p>@zorawar_lifts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+    <!--Five Testimonial card-->
+    <div class="test_5">
+      <div class="test_5_content">
+        <div class="testimonial_text5">
+          <div class="text_part5">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>I never thought I’d enjoy acrobatics, but the expert trainers here make it fun and safe. Every session pushes my flexibility and coordination to the next level. It’s been an amazing journey!</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile5">
+          <img src="assets/img/akash_pfp.png" alt="">
+          <div class="test_username">
+            <p>Rajat Dalal</p>
+            <p>@rajat_sher16</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+    <!--sixth Testimonial card-->
+    <div class="test_6">
+      <div class="test_6_content">
+        <div class="testimonial_text6">
+          <div class="text_part6">
+            <img src="assets/icons/Quote.png" alt="">
+            <p>I attend yoga and zumba sessions regularly, and they’ve completely transformed my lifestyle. Yoga has brought balance and mindfulness, while zumba keeps me energized. It’s the perfect mix!</p>
+          </div>
+          <hr>
+        </div>
+
+        <div class="test_profile6">
+          <img src="assets/img/soniya.png" alt="">
+          <div class="test_username">
+            <p>Soniya Khatri</p>
+            <p>@fitgirl_882</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!--Testimonial card end-->
+
+  </div>
+</section>
+
+<!-- Testimonial section end -->
