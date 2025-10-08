@@ -327,7 +327,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .booking_form_fields button {
-    width:100%;
+    width:90%;
     padding: 15px;
     background-color: red;
     border: none;
