@@ -129,4 +129,3 @@ group_btn.addEventListener('click', () => {
     group_images.classList.remove("d-none");
 });
 
-console.log("chal rhi hai");

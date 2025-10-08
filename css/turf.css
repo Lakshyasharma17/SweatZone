@@ -10,6 +10,11 @@
     height:fit-content;
 }
 
+.navbar-toggler-icon{
+    color:white;
+    border:white;
+}
+
 .hero_item {
     padding: 40px;
     top: 8%;
@@ -106,6 +111,17 @@
     border-radius: 40px;
     padding: 7px 60px;
     color: white;
+}
+
+@media (max-width:600px){
+    .tabs{
+        display:grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+        grid-template-rows: repeat(2, 1fr);    /* 2 rows */
+    }
+    .tabs button{
+        padding: 7px 25px;
+    }
 }
 .active_btn{
     background-color: red !important;
@@ -274,6 +290,9 @@
     color: white;
 }
 
+.form-control::placeholder{
+    color: #b0b0b0;
+}
 .booking_form_inputs select {
     background-color: #313234;
     border: none;
@@ -308,6 +327,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .booking_form_fields button {
+    width:100%;
     padding: 15px;
     background-color: red;
     border: none;
@@ -355,10 +375,9 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 /* Responsive text and section spacing */
 @media (max-width: 768px) {
     .sports h1,
-    .gallery_container h1,
     .booking_heading h1,
     .rules_container h1 {
-        font-size: 36px;
+        font-size: 28px;
         text-align: center;
     }
 
@@ -369,7 +388,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
     .hero_item button {
         width: 140px;
-        height: 50px;
+        height: 45px;
     }
 
     .booking_form_heading h2 {
@@ -377,3 +396,4 @@ input[type="time"]::-webkit-calendar-picker-indicator {
         text-align: center;
     }
 }
+
