@@ -1,6 +1,8 @@
 body{
     font-family: poppins;
 }
+
+
 /* Navbar Fixes */
 .navbar-nav .nav-link {
   color: #f8f9fa !important; /* text-light equivalent */
@@ -26,6 +28,12 @@ body{
   .navbar-nav .gap-lg-4 > * + * {
     margin-left: 1.5rem;
   }
+}
+
+@media (min-width: 800px) {
+    .about_us .flex-md-row {
+        flex-direction: row !important;
+    }
 }
 
 /* Mobile styles */
@@ -206,7 +214,7 @@ font-family: poppins;
 
 .row_1{
     width: 100%;
-    gap:29px;
+    gap:40px;
 }
 
 .row_2{
@@ -454,7 +462,7 @@ font-family: poppins;
 }
 
 #enroll {
-  height: 36px;
+  height: 50px;
   width: 100%;
   padding: 5px 0;
   display: flex;

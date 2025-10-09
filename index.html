@@ -52,6 +52,12 @@
             transform: scale(1.1);
             color: #FF6B6B;
         }
+
+        @media (min-width: 800px) {
+          .about_us .flex-md-row {
+            flex-direction: row !important;
+          }
+        }
     </style>
 </head>
 	
@@ -154,7 +160,7 @@
           <div class="row_1 d-flex flex-column">
               <!--Item 1-->
               <div class="frame_104 d-flex flex-row flex-sm-row flex-column gap-2">
-                <img src="assets/icons/mdi_heart.png" alt="" width="24px" height="24px" class="align-self-sm-start mx-sm-0 mx-auto">
+                <img src="assets/icons/mdi_heart.png" alt="" width="30px" height="30px" class="align-self-sm-start mx-sm-0 mx-auto">
 
                 <div class="texts text-sm-start text-center">
                   <h3 class="text-white">Passion</h3>
@@ -165,7 +171,7 @@
               </div>
               <!--Item 2-->
               <div class="frame_105 d-flex flex-row flex-sm-row flex-column gap-2">
-                <img src="assets/icons/community_icon.png" alt="" width="24px" height="24px" class="align-self-sm-start mx-sm-0 mx-auto">
+                <img src="assets/icons/community_icon.png" alt="" width="30px" height="30px" class="align-self-sm-start mx-sm-0 mx-auto">
 
                 <div class="texts text-sm-start text-center">
                   <h3 class="text-white">Community</h3>
@@ -181,7 +187,7 @@
             <div class="row_2 d-flex flex-column gap-5">
               <!--Item 1-->
               <div class="frame_106 d-flex flex-row flex-sm-row flex-column gap-2">
-                <img src="assets/icons/trophy_icon.png" alt="" width="24px" height="24px" class="align-self-sm-start mx-sm-0 mx-auto">
+                <img src="assets/icons/trophy_icon.png" alt="" width="30px" height="30px" class="align-self-sm-start mx-sm-0 mx-auto">
 
                 <div class="texts text-sm-start text-center">
                   <h3 class="text-white">Excellence</h3>
@@ -192,7 +198,7 @@
               </div>
               <!--Item 2-->
               <div class="frame_107 d-flex flex-row flex-sm-row flex-column gap-2">
-                <img src="assets/icons/idea_icon.png" alt="" width="24px" height="24px" class="align-self-sm-start mx-sm-0 mx-auto">
+                <img src="assets/icons/idea_icon.png" alt="" width="30px" height="30px" class="align-self-sm-start mx-sm-0 mx-auto">
 
                 <div class="texts text-sm-start text-center">
                   <h3 class="text-white">Innovation</h3>
@@ -212,7 +218,7 @@
 
       </div>
       <div class="frame_3">
-        <img src="assets/img/aboutus_gym.png" class="img-fluid">
+        <img src="assets/img/aboutus_gym.png" class="img-fluid" id="about_us_img">
       </div>
     </div>
   </div>
@@ -367,7 +373,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/pt_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Personal Training</h2>
+              <h2 class="text-start h3-desktop mb-3">Personal Training</h2>
               <p class="text-start text-secondary">One-on-one sessions tailored to your specific fitness goals with expert trainers.</p>
             </div>
           </div>
@@ -380,7 +386,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/general_training.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">General Training</h2>
+              <h2 class="text-start h3-desktop mb-3">General Training</h2>
               <p class="text-start text-secondary">Group fitness classes for all levels focusing on strength and conditioning.</p>
             </div>
           </div>
@@ -392,7 +398,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/kickboxing_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Kickboxing</h2>
+              <h2 class="text-start h3-desktop mb-3">Kickboxing</h2>
               <p class="text-start text-secondary">High-energy martial arts workouts that combine cardio and strength training.</p>
             </div>
           </div>
@@ -404,7 +410,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/yoga_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Yoga</h2>
+              <h2 class="text-start h3-desktop mb-3">Yoga</h2>
               <p class="text-start text-secondary">One-on-one sessions tailored to your specific fitness goals with expert trainers.</p>
             </div>
           </div>
@@ -417,7 +423,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/zumba_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Zumba</h2>
+              <h2 class="text-start h3-desktop mb-3">Zumba</h2>
               <p class="text-start text-secondary">Find balance and flexibility through our variety of yoga classes for all levels.</p>
             </div>
           </div>
@@ -429,7 +435,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/acrobatics_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Acrobatics</h2>
+              <h2 class="text-start h3-desktop mb-3">Acrobatics</h2>
               <p class="text-start text-secondary">Develop strength, flexibility, and coordination through acrobatic movements.</p>
             </div>
           </div>
@@ -441,7 +447,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/cafeteria_icon2.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Cafeteria</h2>
+              <h2 class="text-start h3-desktop mb-3">Cafeteria</h2>
               <p class="text-start text-secondary">Healthy and delicious meals, smoothies, and snacks to fuel your fitness journey.</p>
             </div>
           </div>
@@ -453,7 +459,7 @@
           <div class="frame_92 d-flex flex-column gap-3">
             <img src="assets/icons/membership_icon.png" alt="">
             <div class="frame_91 d-flex flex-column text-white">
-              <h2 class="text-start h3-desktop">Membership Plans</h2>
+              <h2 class="text-start h3-desktop mb-3">Membership Plans</h2>
               <p class="text-start text-secondary">Explore our flexible membership options to access all services at the best.</p>
               <div class="explore_details mt-3">
                 <a href="#pricing">
@@ -944,7 +950,7 @@
             </div>
 
             <div class="d-flex align-items-start gap-2">
-              <img src="assets/icons/Location.png" alt="" width="24">
+              <img src="assets/icons/Location.png" alt="" width="30px" height="auto" style="margin-left:-3px;">
               <p class="text-secondary mb-0">The sweat zone gym , Tonk Road Sanganer Jaipur , Rajasthan</p>
             </div>
           </div>
