@@ -1,449 +1,1060 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Image Slider</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #111;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .slider-container {
-      position: relative;
-      width: 90%;
-      max-width: 1200px;
-      overflow: hidden;
-    }
-
-    .slider {
-      display: flex;
-      transition: transform 0.5s ease-in-out;
-    }
-
-    .card {
-      min-width: calc(100% / 3); /* 3 cards on desktop */
-      padding: 10px;
-    }
-
-    .card img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
-    }
-
-    /* Buttons */
-    .nav-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0, 0, 0, 0.5);
-      border: none;
-      color: white;
-      font-size: 24px;
-      padding: 10px;
-      cursor: pointer;
-      border-radius: 50%;
-      z-index: 10;
-    }
-
-    .nav-btn:hover {
-      background: rgba(0, 0, 0, 0.8);
-    }
-
-    .prev {
-      left: 10px;
-    }
-
-    .next {
-      right: 10px;
-    }
-
-    /* Indicators */
-    .indicators {
-      text-align: center;
-      margin-top: 15px;
-    }
-
-    .indicators span {
-      display: inline-block;
-      width: 12px;
-      height: 12px;
-      margin: 5px;
-      background: gray;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-
-    .indicators .active {
-      background: white;
-    }
-
-    /* Responsive */
-    @media (max-width: 992px) {
-      .card {
-        min-width: 50%; /* 2 cards on tablet */
-      }
-    }
-
-    @media (max-width: 600px) {
-      .card {
-        min-width: 100%; /* 1 card on mobile */
-      }
-    }
-
-    .testimonials h1 {
-  font-size: 64px;
-  font-weight: bold;
-}
-
-.test_card {
-  background-color: #1F2023;
-  border-radius: 25px;
-  color: white;
-  height: 100%; /* makes cards equal height in grid */
-}
-
-.testimonial_text {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.testimonial_text img {
-  width: 32px;
-}
-
-.testimonial_text hr {
-  height: 1px;
-  color: #8A8A8A;
-}
-
-.test_profile img {
-  width: 57px;
-  height: 57px;
-  border-radius: 50%;
-}
-
-.test_username {
-  display: flex;
-  flex-direction: column;
-}
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#121212',
+                        cardBg: '#1F2023',
+                        accent: '#FF6B6B',
+                        accentLight: '#FF8E8E',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: #FF6B6B;
+        }
+    </style>
 </head>
-<body>
-
-  <div class="slider-container">
-    <button class="nav-btn prev">&#10094;</button>
-    <div class="slider">
-      <div class="card"><img src="https://picsum.photos/400/300?random=1"></div>
-      <div class="card"><img src="https://picsum.photos/400/300?random=2"></div>
-      <div class="card"><img src="https://picsum.photos/400/300?random=3"></div>
-      <div class="card"><img src="https://picsum.photos/400/300?random=4"></div>
-      <div class="card"><img src="https://picsum.photos/400/300?random=5"></div>
-      <div class="card"><img src="https://picsum.photos/400/300?random=6"></div>
-    </div>
-    <button class="nav-btn next">&#10095;</button>
-    <div class="indicators"></div>
-  </div>
-
-
-
-  <!-- Testimonial Section Start -->
-<section class="testimonials container py-5">
-  <h1 class="text-white fw-bold text-center mb-5">Our Trusted Clients</h1>
-
-  <div class="row g-4">
-    <!-- First Testimonial -->
-    <div class="col-lg-4 col-md-6 col-12">
-      <div class="test_card p-4">
-        <div class="testimonial_text mb-4">
-          <div class="text_part">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>
-              Joining this gym was the best decision I made! The personal training sessions are incredibly motivating and tailored to my needs. My strength and endurance have improved so much in just a few months. Highly recommend!
-            </p>
-          </div>
-          <hr>
+<body class="bg-background text-white">
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Services</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Discover our wide range of fitness programs designed to help you achieve your health and wellness goals.</p>
+            </div>
+            
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Personal Training -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-user-friends text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Personal Training</h3>
+                        <p class="text-gray-400 mb-4">One-on-one sessions tailored to your specific fitness goals with expert trainers.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- General Training -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-dumbbell text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">General Training</h3>
+                        <p class="text-gray-400 mb-4">Group fitness classes for all levels focusing on strength and conditioning.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kickboxing -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-fist-raised text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Kickboxing</h3>
+                        <p class="text-gray-400 mb-4">High-energy martial arts workouts that combine cardio and strength training.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Yoga -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-spa text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Yoga</h3>
+                        <p class="text-gray-400 mb-4">Find balance and flexibility through our variety of yoga classes for all levels.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Zumba -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-music text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Zumba</h3>
+                        <p class="text-gray-400 mb-4">Dance-based fitness classes that are fun, energetic, and make you feel amazing.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Acrobatics -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-child text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Acrobatics</h3>
+                        <p class="text-gray-400 mb-4">Develop strength, flexibility, and coordination through acrobatic movements.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Cafeteria -->
+                <div class="service-card bg-cardBg rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-background/50 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-utensils text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Cafeteria</h3>
+                        <p class="text-gray-400 mb-4">Healthy and delicious meals, smoothies, and snacks to fuel your fitness journey.</p>
+                        <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                            Learn more
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Featured Service -->
+                <div class="service-card bg-gradient-to-br from-accent to-purple-600 rounded-xl overflow-hidden">
+                    <div class="p-6">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-star text-2xl service-icon text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Membership Plans</h3>
+                        <p class="text-white/90 mb-4">Explore our flexible membership options to access all services at the best value.</p>
+                        <a href="#" class="inline-flex items-center text-white hover:text-white/80">
+                            View Plans
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="mt-16 text-center">
+                <a href="#" class="inline-block bg-accent hover:bg-accentLight text-white font-medium px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                    Book a Free Trial Session
+                </a>
+            </div>
         </div>
-        <div class="test_profile d-flex align-items-center gap-3">
-          <img src="assets/img/akash_pfp.png" alt="">
-          <div class="test_username">
-            <p class="mb-0">Akash Mehta</p>
-            <p class="mb-0 text-secondary">@aksh_8823</p>
-          </div>
+    </section>
+            <!-- Call to Action -->
+            <div class="mt-16 text-center">
+                <a href="#" class="inline-block bg-accent hover:bg-accentLight text-white font-medium px-8 py-3 rounded-full transition-all duration-300 transform hover:scale-105">
+                    Book a Free Trial Session
+                </a>
+            </div>
         </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Repeat for all other testimonials -->
-    <div class="col-lg-4 col-md-6 col-12">
-      <div class="test_card p-4">
-        <div class="testimonial_text mb-4">
-          <div class="text_part">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>
-              Kickboxing classes are super energizing! The trainers push you while keeping the atmosphere friendly and supportive. I’ve lost weight and gained confidence in my ability to defend myself.
-            </p>
-          </div>
-          <hr>
+    <!-- Locations Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-background">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Locations</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Visit one of our premium fitness centers and experience world-class facilities and services.</p>
+            </div>
+            
+            <!-- Locations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Downtown Location -->
+                <div class="bg-cardBg rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-[1.02]">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Downtown Gym" class="w-full h-full object-cover transition-transform duration-700 hover:transform hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-accent text-white px-4 py-1 rounded-full text-sm font-medium">
+                            Downtown
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">City Center Fitness</h3>
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
+                            <p class="text-gray-300">123 Main Street, Downtown<br>New York, NY 10001</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-accent mr-2"></i>
+                                <span class="text-gray-300">(212) 555-1234</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-accent mr-2"></i>
+                                <span class="text-gray-300">24/7</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-parking text-accent mr-2"></i>
+                                <span class="text-gray-300">Parking Available</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-subway text-accent mr-2"></i>
+                                <span class="text-gray-300">Metro Access</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Pool</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Sauna</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Spa</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Childcare</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-white bg-accent hover:bg-accentLight px-4 py-2 rounded-lg transition-all duration-300">
+                                Get Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Uptown Location -->
+                <div class="bg-cardBg rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:transform hover:scale-[1.02]">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1075&q=80" alt="Uptown Gym" class="w-full h-full object-cover transition-transform duration-700 hover:transform hover:scale-110">
+                        <div class="absolute top-4 left-4 bg-accent text-white px-4 py-1 rounded-full text-sm font-medium">
+                            Uptown
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold mb-3">Uptown Elite Fitness</h3>
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-map-marker-alt text-accent mt-1 mr-3"></i>
+                            <p class="text-gray-300">456 Park Avenue, Uptown<br>New York, NY 10022</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-accent mr-2"></i>
+                                <span class="text-gray-300">(212) 555-5678</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-accent mr-2"></i>
+                                <span class="text-gray-300">5AM - 11PM</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-parking text-accent mr-2"></i>
+                                <span class="text-gray-300">Valet Parking</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-bus text-accent mr-2"></i>
+                                <span class="text-gray-300">Bus Stop Nearby</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Luxury Locker Rooms</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Towel Service</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Juice Bar</span>
+                            <span class="bg-background px-3 py-1 rounded-full text-xs text-gray-300">Personal Training</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#" class="inline-flex items-center text-accent hover:text-accentLight">
+                                View Details
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                            <a href="#" class="text-white bg-accent hover:bg-accentLight px-4 py-2 rounded-lg transition-all duration-300">
+                                Get Directions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map CTA -->
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center text-accent hover:text-accentLight font-medium">
+                    <i class="fas fa-map-marked-alt mr-2"></i>
+                    View All Locations on Map
+                </a>
+            </div>
         </div>
-        <div class="test_profile d-flex align-items-center gap-3">
-          <img src="assets/img/rohit.png" alt="">
-          <div class="test_username">
-            <p class="mb-0">Rohit Khatri</p>
-            <p class="mb-0 text-secondary">@khatri_rohit99</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Third -->
-    <div class="col-lg-4 col-md-6 col-12">
-      <div class="test_card p-4">
-        <div class="testimonial_text mb-4">
-          <div class="text_part">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>
-              The turf sports facility is top-notch! Whether it’s cricket, volleyball, or football, playing here feels professional. The turf is well-maintained, and I enjoy playing with my friends every weekend.
-            </p>
-          </div>
-          <hr>
-        </div>
-        <div class="test_profile d-flex align-items-center gap-3">
-          <img src="assets/img/munawar.png" alt="">
-          <div class="test_username">
-            <p class="mb-0">Munawar Faruqui</p>
-            <p class="mb-0 text-secondary">@munawar_8223</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Continue same pattern for 4, 5, 6 -->
-  </div>
-</section>
-<!-- Testimonial Section End -->
+    </section>
 
 
-  <script>
-    const slider = document.querySelector('.slider');
-    const prevBtn = document.querySelector('.prev');
-    const nextBtn = document.querySelector('.next');
-    const indicatorsContainer = document.querySelector('.indicators');
-    const cards = document.querySelectorAll('.card');
-    let index = 0;
+                <!-- Map CTA -->
+                <div class="mt-12 text-center">
+                    <a href="#" class="inline-flex items-center text-accent hover:text-accentLight font-medium">
+                        <i class="fas fa-map-marked-alt mr-2"></i>
+                        View All Locations on Map
+                    </a>
+                </div>
+            </div>
+        </section>
+    
+        <!-- About Us Section -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-background to-cardBg">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Story</h2>
+                    <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Transforming lives through fitness since 2005</p>
+                </div>
+                
+                <!-- About Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left Column - Image with Overlays -->
+                    <div class="relative">
+                        <!-- Main Image -->
+                        <div class="rounded-xl overflow-hidden shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1574680178050-55c6a6a96e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" 
+                                 alt="Gym Team" 
+                                 class="w-full h-auto object-cover">
+                        </div>
+                        
+                        <!-- Stats Overlay -->
+                        <div class="absolute -bottom-8 -right-8 bg-cardBg p-6 rounded-xl shadow-xl border-l-4 border-accent hidden md:block">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div class="text-center">
+                                    <span class="block text-3xl font-bold text-accent">18+</span>
+                                    <span class="text-gray-400 text-sm">Years Experience</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="block text-3xl font-bold text-accent">50+</span>
+                                    <span class="text-gray-400 text-sm">Expert Trainers</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="block text-3xl font-bold text-accent">10k+</span>
+                                    <span class="text-gray-400 text-sm">Happy Members</span>
+                                </div>
+                                <div class="text-center">
+                                    <span class="block text-3xl font-bold text-accent">25+</span>
+                                    <span class="text-gray-400 text-sm">Awards Won</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Small Accent Image -->
+                        <div class="absolute -top-8 -left-8 w-24 h-24 rounded-full bg-accent flex items-center justify-center shadow-xl hidden md:flex">
+                            <i class="fas fa-dumbbell text-3xl text-white"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column - Content -->
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6">Redefining Fitness Excellence</h3>
+                        
+                        <p class="text-gray-300 mb-6 leading-relaxed">
+                            Founded in 2005, Elite Fitness began with a simple mission: to create a fitness community where everyone feels welcome, motivated, and empowered to achieve their personal best.
+                        </p>
+                        
+                        <p class="text-gray-300 mb-8 leading-relaxed">
+                            What started as a small gym with just a handful of equipment has grown into a nationwide fitness phenomenon with state-of-the-art facilities, world-class trainers, and a thriving community of fitness enthusiasts. Our journey has been defined by our unwavering commitment to excellence, innovation, and personalized fitness experiences.
+                        </p>
+                        
+                        <!-- Values -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                            <div class="flex items-start">
+                                <div class="bg-accent/20 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-heart text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Passion</h4>
+                                    <p class="text-sm text-gray-400">We're driven by our love for fitness and helping others succeed.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-accent/20 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-users text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Community</h4>
+                                    <p class="text-sm text-gray-400">We foster a supportive environment where everyone belongs.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-accent/20 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-trophy text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Excellence</h4>
+                                    <p class="text-sm text-gray-400">We strive for the highest standards in everything we do.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-accent/20 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-lightbulb text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Innovation</h4>
+                                    <p class="text-sm text-gray-400">We continuously evolve our methods and facilities.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA -->
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" class="inline-flex items-center bg-accent hover:bg-accentLight text-white px-6 py-3 rounded-lg transition-all duration-300">
+                                <i class="fas fa-users mr-2"></i>
+                                Meet Our Team
+                            </a>
+                            <a href="#" class="inline-flex items-center border border-gray-600 hover:border-accent text-white hover:text-accent px-6 py-3 rounded-lg transition-all duration-300">
+                                <i class="fas fa-play-circle mr-2"></i>
+                                Watch Our Story
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial -->
+                <div class="mt-20 bg-cardBg rounded-xl p-8 relative">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-accent w-12 h-12 rounded-full flex items-center justify-center">
+                        <i class="fas fa-quote-right text-white"></i>
+                    </div>
+                    
+                    <div class="text-center max-w-3xl mx-auto">
+                        <p class="text-xl italic text-gray-300 mb-6">
+                            "Elite Fitness has completely transformed my approach to health and wellness. The trainers are exceptional, the facilities are top-notch, and the community is incredibly supportive. It's more than just a gym—it's a lifestyle."
+                        </p>
+                        
+                        <div class="flex items-center justify-center">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Testimonial" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div class="text-left">
+                                <h4 class="font-semibold">Sarah Johnson</h4>
+                                <p class="text-sm text-gray-400">Member since 2018</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+                  </div>
+            </div>
+        </section>
 
-    let cardsPerView = getCardsPerView();
-    const totalSlides = Math.ceil(cards.length / cardsPerView);
+        <!-- Equipment Showcase Section -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 bg-background">
+            <div class="max-w-7xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Equipment</h2>
+                    <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Discover our state-of-the-art fitness equipment designed to help you achieve your fitness goals</p>
+                </div>
+                
+                <!-- Equipment Slider -->
+                <div class="relative">
+                    <!-- Slider Container -->
+                    <div class="overflow-hidden">
+                        <div id="equipment-slider" class="flex transition-transform duration-500 ease-in-out">
+                            <!-- Equipment Item 1 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                             alt="Treadmills" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Cardio
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Treadmills</h3>
+                                        <p class="text-gray-400 mb-4">Our commercial-grade treadmills feature advanced cushioning systems, incline capabilities up to 15%, and speeds up to 12 mph. Perfect for walking, jogging, or intense running workouts.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Heart Rate Monitor</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Workout Programs</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">LCD Display</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Equipment Item 2 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1009&q=80" 
+                                             alt="Free Weights" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Strength
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Free Weights</h3>
+                                        <p class="text-gray-400 mb-4">Our comprehensive free weight section includes dumbbells ranging from 5 to 150 pounds, Olympic barbells, and specialized bars. Perfect for building strength and muscle definition.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Rubber Coated</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Ergonomic Grip</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Premium Quality</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Equipment Item 3 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                             alt="Cable Machines" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Versatile
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Cable Machines</h3>
+                                        <p class="text-gray-400 mb-4">Our dual-adjustable pulley systems allow for unlimited exercise variations. With smooth weight stacks and multiple attachment options, you can target any muscle group effectively.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Multiple Attachments</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Smooth Action</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Adjustable Height</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Equipment Item 4 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" 
+                                             alt="Squat Racks" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Strength
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Squat Racks</h3>
+                                        <p class="text-gray-400 mb-4">Our power racks and squat stations are built with heavy-duty steel for maximum stability and safety. Complete with adjustable J-hooks, safety bars, and pull-up bars.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Heavy Duty</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Safety Features</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Multi-functional</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Equipment Item 5 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                             alt="Rowing Machines" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Cardio
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Rowing Machines</h3>
+                                        <p class="text-gray-400 mb-4">Our water and air resistance rowers provide a full-body workout that engages over 86% of your muscles. Features include performance monitors and adjustable resistance levels.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Performance Monitor</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Adjustable Resistance</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Ergonomic Design</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Equipment Item 6 -->
+                            <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                    <div class="relative">
+                                        <img src="https://images.unsplash.com/photo-1598289431512-b97b0917affc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" 
+                                             alt="Functional Training" 
+                                             class="w-full h-64 object-cover">
+                                        <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                            Versatile
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <h3 class="text-xl font-bold mb-2">Functional Training</h3>
+                                        <p class="text-gray-400 mb-4">Our functional training area includes kettlebells, medicine balls, battle ropes, TRX suspension trainers, and more for dynamic, full-body workouts that improve strength and mobility.</p>
+                                        <div class="flex flex-wrap gap-2 mb-4">
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Versatile Equipment</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Group Training</span>
+                                            <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Core Strength</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <button id="prev-btn" class="absolute top-1/2 left-2 transform -translate-y-1/2 bg-accent hover:bg-accentLight text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg focus:outline-none z-10">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="next-btn" class="absolute top-1/2 right-2 transform -translate-y-1/2 bg-accent hover:bg-accentLight text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg focus:outline-none z-10">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Pagination Dots -->
+                    <div class="flex justify-center mt-8 space-x-2" id="pagination-dots">
+                        <button class="w-3 h-3 rounded-full bg-accent" data-index="0"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-600" data-index="1"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-600" data-index="2"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-600" data-index="3"></button>
+                    </div>
+                </div>
+                
+                <!-- Equipment CTA -->
+                <div class="mt-12 text-center">
+                    <a href="#" class="inline-flex items-center bg-accent hover:bg-accentLight text-white px-6 py-3 rounded-lg transition-all duration-300">
+                        <i class="fas fa-dumbbell mr-2"></i>
+                        View All Equipment
+                    </a>
+                </div>
+            </div>
+        </section>
 
-    // Generate indicators
-    for (let i = 0; i < totalSlides; i++) {
-      const dot = document.createElement('span');
-      if (i === 0) dot.classList.add('active');
-      indicatorsContainer.appendChild(dot);
-    }
-    const indicators = indicatorsContainer.querySelectorAll('span');
-
-    function updateSlider() {
-      cardsPerView = getCardsPerView();
-      const slideWidth = slider.clientWidth / cardsPerView;
-      slider.style.transform = `translateX(${-index * slideWidth * cardsPerView}px)`;
-
-      indicators.forEach(dot => dot.classList.remove('active'));
-      indicators[index].classList.add('active');
-    }
-
-    function getCardsPerView() {
-      if (window.innerWidth <= 600) return 1;
-      if (window.innerWidth <= 992) return 2;
-      return 3;
-    }
-
-    nextBtn.addEventListener('click', () => {
-      if (index < totalSlides - 1) {
-        index++;
-        updateSlider();
-      }
-    });
-
-    prevBtn.addEventListener('click', () => {
-      if (index > 0) {
-        index--;
-        updateSlider();
-      }
-    });
-
-    indicators.forEach((dot, i) => {
-      dot.addEventListener('click', () => {
-        index = i;
-        updateSlider();
-      });
-    });
-
-    window.addEventListener('resize', () => {
-      index = 0; // reset to first slide on resize
-      updateSlider();
-    });
-  </script>
-</body>
-</html>
-<!--Testimonial section start-->
-<section class="testimonials">
-  <h1>Our Trusted Clients</h1>
-  <div class="testimonial_grid">
-    <!--First Testimonial card-->
-    <div class="test_1">
-      <div class="test_1_content">
-        <div class="testimonial_text1">
-          <div class="text_part1">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>Joining this gym was the best decision I made! The personal training sessions are incredibly motivating and tailored to my needs. My strength and endurance have improved so much in just a few months. Highly recommend!</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile1">
-          <img src="assets/img/akash_pfp.png" alt="">
-          <div class="test_username">
-            <p>Akash Mehta</p>
-            <p>@aksh_8823</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-    <!--Second Testimonial card-->
-    <div class="test_2">
-      <div class="test_2_content">
-        <div class="testimonial_text2">
-          <div class="text_part2">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>Kickboxing classes are super energizing! The trainers push you while keeping the atmosphere friendly and supportive. I’ve lost weight and gained confidence in my ability to defend myself.</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile2">
-          <img src="assets/img/rohit.png" alt="">
-          <div class="test_username">
-            <p>Rohit Khatri</p>
-            <p>@khatri_rohit99</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-    <!--third Testimonial card-->
-    <div class="test_3">
-      <div class="test_3_content">
-        <div class="testimonial_text3">
-          <div class="text_part3">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>The turf sports facility is top-notch! Whether it’s cricket, volleyball, or football, playing here feels professional. The turf is well-maintained, and I enjoy playing with my friends every weekend.</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile3">
-          <img src="assets/img/munawar.png" alt="">
-          <div class="test_username">
-            <p>Munawar Faruqui</p>
-            <p>@munawar_8223</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-    <!--fourth Testimonial card-->
-    <div class="test_4">
-      <div class="test_4_content">
-        <div class="testimonial_text4">
-          <div class="text_part4">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>After an intense workout, relaxing in the steam room and grabbing a healthy snack at the cafeteria makes my visit complete. The overall environment is clean and inviting—perfect for fitness and recovery.</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile4">
-          <img src="assets/img/zorawar.png" alt="">
-          <div class="test_username">
-            <p>Zorawar Singh</p>
-            <p>@zorawar_lifts</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-    <!--Five Testimonial card-->
-    <div class="test_5">
-      <div class="test_5_content">
-        <div class="testimonial_text5">
-          <div class="text_part5">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>I never thought I’d enjoy acrobatics, but the expert trainers here make it fun and safe. Every session pushes my flexibility and coordination to the next level. It’s been an amazing journey!</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile5">
-          <img src="assets/img/akash_pfp.png" alt="">
-          <div class="test_username">
-            <p>Rajat Dalal</p>
-            <p>@rajat_sher16</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-    <!--sixth Testimonial card-->
-    <div class="test_6">
-      <div class="test_6_content">
-        <div class="testimonial_text6">
-          <div class="text_part6">
-            <img src="assets/icons/Quote.png" alt="">
-            <p>I attend yoga and zumba sessions regularly, and they’ve completely transformed my lifestyle. Yoga has brought balance and mindfulness, while zumba keeps me energized. It’s the perfect mix!</p>
-          </div>
-          <hr>
-        </div>
-
-        <div class="test_profile6">
-          <img src="assets/img/soniya.png" alt="">
-          <div class="test_username">
-            <p>Soniya Khatri</p>
-            <p>@fitgirl_882</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!--Testimonial card end-->
-
-  </div>
-</section>
-
-<!-- Testimonial section end -->
+        <script>
+            // Equipment Slider Functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const slider = document.getElementById('equipment-slider');
+                const prevBtn = document.getElementById('prev-btn');
+                const nextBtn = document.getElementById('next-btn');
+                const paginationDots = document.getElementById('pagination-dots').children;
+                
+                let currentIndex = 0;
+                let slideWidth = 100;
+                let slidesToShow = 1;
+                
+                // Determine how many slides to show based on screen width
+                function updateSlidesToShow() {
+                    if (window.innerWidth >= 1024) {
+                        slidesToShow = 3;
+                    } else if (window.innerWidth >= 768) {
+                        slidesToShow = 2;
+                    } else {
+                        slidesToShow = 1;
+                    }
+                    
+                    // Update pagination dots
+                    const totalSlides = slider.children.length;
+                    const totalDots = Math.ceil(totalSlides / slidesToShow);
+                    
+                    // Clear existing dots
+                    const dotsContainer = document.getElementById('pagination-dots');
+                    dotsContainer.innerHTML = '';
+                    
+                    // Create new dots
+                    for (let i = 0; i < totalDots; i++) {
+                        const dot = document.createElement('button');
+                        dot.className = `w-3 h-3 rounded-full ${i === currentIndex ? 'bg-accent' : 'bg-gray-600'}`;
+                        dot.setAttribute('data-index', i);
+                        dot.addEventListener('click', () => goToSlide(i));
+                        dotsContainer.appendChild(dot);
+                    }
+                    
+                    // Move to current slide (or adjust if out of bounds)
+                    if (currentIndex > totalDots - 1) {
+                        currentIndex = totalDots - 1;
+                    }
+                    goToSlide(currentIndex);
+                }
+                
+                // Go to specific slide
+                function goToSlide(index) {
+                    currentIndex = index;
+                    const offset = -index * slidesToShow * slideWidth;
+                    slider.style.transform = `translateX(${offset}%)`;
+                    
+                    // Update active dot
+                    for (let i = 0; i < paginationDots.length; i++) {
+                        if (i === index) {
+                            paginationDots[i].classList.remove('bg-gray-600');
+                            paginationDots[i].classList.add('bg-accent');
+                        } else {
+                            paginationDots[i].classList.remove('bg-accent');
+                            paginationDots[i].classList.add('bg-gray-600');
+                        }
+                    }
+                }
+                
+                // Next slide
+                function nextSlide() {
+                    const totalSlides = slider.children.length;
+                    const maxIndex = Math.ceil(totalSlides / slidesToShow) - 1;
+                    
+                    if (currentIndex < maxIndex) {
+                        goToSlide(currentIndex + 1);
+                    } else {
+                        goToSlide(0); // Loop back to first slide
+                    }
+                }
+                
+                // Previous slide
+                function prevSlide() {
+                    const totalSlides = slider.children.length;
+                    const maxIndex = Math.ceil(totalSlides / slidesToShow) - 1;
+                    
+                    if (currentIndex > 0) {
+                        goToSlide(currentIndex - 1);
+                    } else {
+                        goToSlide(maxIndex); // Loop to last slide
+                    }
+                }
+                
+                // Event listeners
+                nextBtn.addEventListener('click', nextSlide);
+                prevBtn.addEventListener('click', prevSlide);
+                window.addEventListener('resize', updateSlidesToShow);
+                
+                // Initialize slider
+                updateSlidesToShow();
+            });
+        </script>
+                 </div>
+                </div>
+            </section>
+    
+            <!-- Equipment Showcase Section -->
+            <section class="py-20 px-4 sm:px-6 lg:px-8 bg-background">
+                <div class="max-w-7xl mx-auto">
+                    <!-- Section Header -->
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4">Our Equipment</h2>
+                        <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                        <p class="text-gray-400 max-w-2xl mx-auto">Discover our state-of-the-art fitness equipment designed to help you achieve your fitness goals</p>
+                    </div>
+                    
+                    <!-- Equipment Slider -->
+                    <div class="relative">
+                        <!-- Slider Container -->
+                        <div class="overflow-hidden">
+                            <div id="equipment-slider" class="flex transition-transform duration-500 ease-in-out">
+                                <!-- Equipment Item 1 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                                 alt="Treadmills" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Cardio
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Treadmills</h3>
+                                            <p class="text-gray-400 mb-4">Our commercial-grade treadmills feature advanced cushioning systems, incline capabilities up to 15%, and speeds up to 12 mph. Perfect for walking, jogging, or intense running workouts.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Heart Rate Monitor</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Workout Programs</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">LCD Display</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Equipment Item 2 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1009&q=80" 
+                                                 alt="Free Weights" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Strength
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Free Weights</h3>
+                                            <p class="text-gray-400 mb-4">Our comprehensive free weight section includes dumbbells ranging from 5 to 150 pounds, Olympic barbells, and specialized bars. Perfect for building strength and muscle definition.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Rubber Coated</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Ergonomic Grip</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Premium Quality</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Equipment Item 3 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                                 alt="Cable Machines" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Versatile
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Cable Machines</h3>
+                                            <p class="text-gray-400 mb-4">Our dual-adjustable pulley systems allow for unlimited exercise variations. With smooth weight stacks and multiple attachment options, you can target any muscle group effectively.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Multiple Attachments</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Smooth Action</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Adjustable Height</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Equipment Item 4 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80" 
+                                                 alt="Squat Racks" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Strength
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Squat Racks</h3>
+                                            <p class="text-gray-400 mb-4">Our power racks and squat stations are built with heavy-duty steel for maximum stability and safety. Complete with adjustable J-hooks, safety bars, and pull-up bars.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Heavy Duty</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Safety Features</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Multi-functional</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Equipment Item 5 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                                 alt="Rowing Machines" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Cardio
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Rowing Machines</h3>
+                                            <p class="text-gray-400 mb-4">Our water and air resistance rowers provide a full-body workout that engages over 86% of your muscles. Features include performance monitors and adjustable resistance levels.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Performance Monitor</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Adjustable Resistance</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Ergonomic Design</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Equipment Item 6 -->
+                                <div class="min-w-full md:min-w-[50%] lg:min-w-[33.333%] p-4">
+                                    <div class="bg-cardBg rounded-xl overflow-hidden h-full">
+                                        <div class="relative">
+                                            <img src="https://images.unsplash.com/photo-1598289431512-b97b0917affc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" 
+                                                 alt="Functional Training" 
+                                                 class="w-full h-64 object-cover">
+                                            <div class="absolute top-4 right-4 bg-accent text-white text-xs px-3 py-1 rounded-full">
+                                                Versatile
+                                            </div>
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold mb-2">Functional Training</h3>
+                                            <p class="text-gray-400 mb-4">Our functional training area includes kettlebells, medicine balls, battle ropes, TRX suspension trainers, and more for dynamic, full-body workouts that improve strength and mobility.</p>
+                                            <div class="flex flex-wrap gap-2 mb-4">
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Versatile Equipment</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Group Training</span>
+                                                <span class="bg-background/50 px-3 py-1 rounded-full text-xs text-gray-300">Core Strength</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <button id="prev-btn" class="absolute top-1/2 left-2 transform -translate-y-1/2 bg-accent hover:bg-accentLight text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg focus:outline-none z-10">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button id="next-btn" class="absolute top-1/2 right-2 transform -translate-y-1/2 bg-accent hover:bg-accentLight text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg focus:outline-none z-10">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        
+                        <!-- Pagination Dots -->
+                        <div class="flex justify-center mt-8 space-x-2" id="pagination-dots">
+                            <button class="w-3 h-3 rounded-full bg-accent" data-index="0"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-600" data-index="1"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-600" data-index="2"></button>
+                            <button class="w-3 h-3 rounded-full bg-gray-600" data-index="3"></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Equipment CTA -->
+                    <div class="mt-12 text-center">
+                        <a href="#" class="inline-flex items-center bg-accent hover:bg-accentLight text-white px-6 py-3 rounded-lg transition-all duration-300">
+                            <i class="fas fa-dumbbell mr-2"></i>
+                            View All Equipment
+                        </a>
+                    </div>
+                </div>
+            </section>
+    
+            <script>
+                // Equipment Slider Functionality
+                document.addEventListener('DOMContentLoaded', function() {
+                    const slider = document.getElementById('equipment-slider');
+                    const prevBtn = document.getElementById('prev-btn');
+                    const nextBtn = document.getElementById('next-btn');
+                    const paginationDots = document.getElementById('pagination-dots').children;
+                    
+                    let currentIndex = 0;
+                    let slideWidth = 100;
+                    let slidesToShow = 1;
+                    
+                    // Determine how many slides to show based on screen width
+                    function updateSlidesToShow() {
+                        if (window.innerWidth >= 1024) {
+                            slidesToShow = 3;
+                        } else if (window.innerWidth >= 768) {
+                            slidesToShow = 2;
+                        } else {
+                            slidesToShow = 1;
+                        }
+                        
+                        // Update pagination dots
+                        const totalSlides = slider.children.length;
+                        const totalDots = Math.ceil(totalSlides / slidesToShow);
+                        
+                        // Clear existing dots
+                        const dotsContainer = document.getElementById('pagination-dots');
+                        dotsContainer.innerHTML = '';
+                        
+                        // Create new dots
+                        for (let i = 0; i < totalDots; i++) {
+                            const dot = document.createElement('button');
+                            dot.className = `w-3 h-3 rounded-full ${i === currentIndex ? 'bg-accent' : 'bg-gray-600'}`;
+                            dot.setAttribute('data-index', i);
+                            dot.addEventListener('click', () => goToSlide(i));
+                            dotsContainer.appendChild(dot);
+                        }
+                        
+                        // Move to current slide (or adjust if out of bounds)
+                        if (currentIndex > totalDots - 1) {
+                            currentIndex = totalDots - 1;
+                        }
+                        goToSlide(currentIndex);
+                    }
+                    
+                    // Go to specific slide
+                    function goToSlide(index) {
+                        currentIndex = index;
+                        const offset = -index * slidesToShow * slideWidth;
+                        slider.style.transform = `translateX(${offset}%)`;
+                        
+                        // Update active dot
+                        for (let i = 0; i < paginationDots.length; i++) {
+                            if (i === index) {
+                                paginationDots[i].classList.remove('bg-gray-600');
+                                paginationDots[i].classList.add('bg-accent');
+                            } else {
+                                paginationDots[i].classList.remove('bg-accent');
+                                paginationDots[i].classList.add('bg-gray-600');
+                            }
+                        }
+                    }
+                    
+                    // Next slide
+                    function nextSlide() {
+                        const totalSlides = slider.children.length;
+                        const maxIndex = Math.ceil(totalSlides / slidesToShow) - 1;
+                        
+                        if (currentIndex < maxIndex) {
+                            goToSlide(currentIndex + 1);
+                        } else {
+                            goToSlide(0); // Loop back to first slide
+                        }
+                    }
+                    
+                    // Previous slide
+                    function prevSlide() {
+                        const totalSlides = slider.children.length;
+                        const maxIndex = Math.ceil(totalSlides / slidesToShow) - 1;
+                        
+                        if (currentIndex > 0) {
+                            goToSlide(currentIndex - 1);
+                        } else {
+                            goToSlide(maxIndex); // Loop to last slide
+                        }
+                    }
+                    
+                    // Event listeners
+                    nextBtn.addEventListener('click', nextSlide);
+                    prevBtn.addEventListener('click', prevSlide);
+                    window.addEventListener('resize', updateSlidesToShow);
+                    
+                    // Initialize slider
+                    updateSlidesToShow();
+                });
+            </script>
+        </body>
+        </html>

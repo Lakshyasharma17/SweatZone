@@ -6,6 +6,22 @@
 
   <title>The Sweat Zone Gym</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#121212',
+                        cardBg: '#1F2023',
+                        accent: '#FF6B6B',
+                        accentLight: '#FF8E8E',
+                    }
+                }
+            }
+        }
+    </script>
 
 
   <!-- Bootstrap CSS -->
@@ -40,19 +56,19 @@
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav gap-4 list-unstyled d-flex align-items-center" id="list-ul">
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#">About</a>
+            <a class="nav-link text-secondary" href="index.html/#about_us">About</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#">Location</a>
+            <a class="nav-link text-secondary" href="index.html/#our_location">Location</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#">Equipments</a>
+            <a class="nav-link text-secondary" href="index.html/#equipments">Equipments</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#">Pricing</a>
+            <a class="nav-link text-secondary" href="index.html/#pricing">Pricing</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link text-secondary" href="#">Contact</a>
+            <a class="nav-link text-secondary" href="index.html/#contact">Contact</a>
           </li>
         </ul>
       </div>
@@ -106,6 +122,7 @@
   <section class="gallery">
     <div class="gallery_container">
       <h1 class="h2-desktop text-center">Turf Gallery</h1>
+      <div class="w-48 h-1 bg-accent mx-auto mt-[-25px] mb-2"></div>
       <div class="tabs">
         <button class="active_btn cricket_btn">
           Cricket
@@ -172,6 +189,7 @@
     <div class="booking_container">
       <div class="booking_heading">
         <h1 class="h2-desktop">Book Your Turf Slot & Get Ready to Play!</h1>
+        <div class="w-80 h-1 bg-accent mx-auto mb-2"></div>
         <p class="text-secondary">Don’t wait to bring your game to life! Whether it’s cricket, football, volleyball, or your favorite sport, reserve your slot now and enjoy a professional playing experience on our top-quality turf. Play, compete, and stay active with ease.</p>
       </div>
 
