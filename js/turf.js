@@ -50,3 +50,22 @@ group_btn.addEventListener('click', () => {
     hideAllGalleries();
     group_images.classList.remove("d-none");
 });
+
+//turf hero section responsive code
+
+let hero_img = document.getElementById('turf_hero_section_img');
+
+let desktop_hero_img_path = 'assets/img/turf_hero_img.png';
+let mobile_hero_img_path = 'assets/img/mobile_turf_img.jpg';
+
+function updateheroimg(){
+    if(window.innerWidth <= 500){
+        hero_img.src = mobile_hero_img_path;
+    }else{
+        hero_img.src = desktop_hero_img_path;
+    }
+}
+
+updateheroimg();
+window.addEventListener('resize' , updateheroimg());
+

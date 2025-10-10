@@ -474,3 +474,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     }
 
 }
+
+@media (max-width:500px){
+    #turf_hero_section_img{
+        height:600px;
+        object-fit:cover;
+        display:block;
+    }
+}

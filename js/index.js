@@ -84,14 +84,12 @@ let hero_img = document.getElementById('hero_section_img');
 // Define the two image paths
 let desktopImg = "assets/img/edited_hero.jpg";
 let mobileImg = "assets/img/hero_mobile.jpg";
-console.log("working");
+
 // Function to update image based on screen width
 function updateHeroImage() {
   if (window.innerWidth <= 500) {
-    console.log("working");
     hero_img.src = mobileImg;
   } else {
-    console.log("working");
     hero_img.src = desktopImg;
   }
 }
