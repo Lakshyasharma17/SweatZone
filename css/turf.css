@@ -3,6 +3,42 @@
     height: 100%;
 }
 
+.text-secondary {
+  color: #B0B0B0 !important;
+}
+
+
+.h1-desktop{
+    color: white;
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.h2-desktop{
+    color: white;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.h3-desktop{
+    color: white;
+    font-size: 32px;
+    font-weight:800;
+}
+
+@media (max-width:480px){
+    .h1-desktop{
+        font-size: 38px;
+    }
+    .h2-desktop{
+        font-size:26px;
+    }
+    .h3-desktop{
+        font-size: 20px;
+    }
+}
+
+
 .turf_hero_section {
     display: flex;
     flex-direction: column;
@@ -397,3 +433,44 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     }
 }
 
+@media (min-width:576px) {
+    
+    .heading-logo-text{
+        font-size: 20px;
+    }
+    .frame_108{
+        width: 100%;
+        margin-left:0%;
+    }
+
+}
+@media (max-width:990px){
+    
+     #list-ul{
+        width: 100%;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .hero-heading-text{
+        font-size: 52px;
+    }
+
+}
+
+@media (max-width:576px){
+    .heading-logo-text{
+        font-size: 18px;
+    }
+    .logo{
+        width: 65px;
+        height: 65px;
+    }
+
+    .hero-heading-text{
+        font-size: 32px;
+    }
+
+}
