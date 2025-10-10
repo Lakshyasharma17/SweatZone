@@ -1075,4 +1075,8 @@ iframe{
 
 }
 
-    
+@media (max-width:370px){
+    .heading-logo-text{
+        font-size: 14px;
+    }
+}
